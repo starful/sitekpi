@@ -87,6 +87,7 @@ code { font-size: 0.85em; }
 .dev-body { padding: 0 0 14px; }
 
 /* 3-step progress (가입→GA4연결→첫보드확인): static/css/onboarding-progress.css, .onb-progress */
+#cx-step-1:focus, #cx-step-2:focus, #cx-step-3:focus { outline: 2px solid var(--accent); outline-offset: 4px; }
 button.small, a.btn.small { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
 
 /* connected: compact status */
