@@ -27,7 +27,7 @@
       <a class="btn primary cx-big cx-sample-cta" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}">{{ t("connect.sample.cta", loc) }}</a>
     </section>
     {# ① Google #}
-    <section class="card hero cx-hero">
+    <section class="card hero cx-hero" id="cx-step-1" tabindex="-1">
       <div class="cx-login">
         <h2>{{ t("connect.hero.title", loc) }}</h2>
         <p class="meta">{{ t("connect.hero.meta", loc) }}</p>
@@ -51,7 +51,7 @@
 
     {% elif not selected %}
     {# ② property #}
-    <section class="card">
+    <section class="card" id="cx-step-2" tabindex="-1">
       <div class="badge">{{ t("connect.badge.google_ok", loc) }}{% if demo %} · {{ t("connect.badge.demo", loc) }}{% endif %}</div>
       <h2>{{ t("connect.pick_property", loc) }}</h2>
       <p class="meta">{{ t("connect.pick_property_meta", loc) }}</p>
@@ -78,7 +78,7 @@
 
     {% else %}
     {# connected: compact status #}
-    <section class="status">
+    <section class="status" id="cx-step-3" tabindex="-1">
       <div class="status-main">
         <span class="dot" aria-hidden="true"></span>
         <div>
@@ -133,3 +133,4 @@ APP_BASE_URL={{ base_url }}</pre>
     {% endif %}
   </main>
 {% endblock %}
+{% block scripts %}<script src="{{ static_url('js/onboarding-checklist.js') }}" defer></script>{% endblock %}

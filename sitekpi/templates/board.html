@@ -292,4 +292,5 @@
   <script src="{{ static_url('js/board.js') }}" defer></script>
   {% if story %}<script src="{{ static_url('js/story.js') }}" defer></script>{% endif %}
   {% if editor or industry_drawer %}<script src="{{ static_url('js/board_edit.js') }}" defer></script>{% endif %}
+  {% if onb_first_view %}<script src="{{ static_url('js/onboarding-checklist.js') }}" defer></script>{% endif %}
 {% endblock %}

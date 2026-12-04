@@ -1,12 +1,16 @@
 {#- 3-step onboarding progress: 가입 → GA4 연결 → 첫 보드 확인.
     Params: step1_done / step2_done / step3_done (booleans). Completion is derived from
     state already persisted in the session store (sessions table) and the onboarding
-    events table, so a step that shows done stays done across requests. -#}
-{% set ns = namespace(current=0) %}
+    events table, so a step that shows done stays done across requests.
+    data-onb-current on the <ol> + the #cx-step-N targets on /connect are read by
+    static/js/onboarding-checklist.js to auto-scroll/focus the next step. -#}
+{% set ns = namespace(current=0, done=0) %}
 {% for n, key, done in [(1, "connect.step1", step1_done), (2, "connect.step2", step2_done), (3, "connect.step3_board", step3_done)] %}
+{% if done %}{% set ns.done = ns.done + 1 %}{% endif %}
 {% if not done and not ns.current %}{% set ns.current = n %}{% endif %}
 {% endfor %}
-<ol class="onb-progress" aria-label="{{ t('connect.title', loc) }}">
+<div class="onb-topbar" data-onb-topbar aria-hidden="true"{% if not ns.current %} hidden{% endif %}><i style="width:{{ (ns.done * 100 / 3)|round(0, 'floor')|int }}%"></i></div>
+<ol class="onb-progress" data-onb-progress data-onb-current="{{ ns.current }}" tabindex="-1" aria-label="{{ t('connect.title', loc) }}">
   {% for n, key, done in [(1, "connect.step1", step1_done), (2, "connect.step2", step2_done), (3, "connect.step3_board", step3_done)] %}
   <li class="{{ 'is-done' if done else ('is-current' if n == ns.current else '') }}"{% if n == ns.current %} aria-current="step"{% endif %}>
     <span class="num">{{ '✓' if done else n }}</span><span class="txt">{{ t(key, loc) }}</span>
