@@ -24,6 +24,11 @@ _BATCHES: dict[str, list[str]] = {
         "brand_search", "ttfb", "impression_share", "conversion_lag", "f2_rate", "reactivation_rate", "mql",
         "gmv", "attribution", "backlinks",
     ],
+    "2026-12-05": [
+        "fcp", "cwv_pass_rate", "error_404_rate", "outbound_click_rate", "video_completion_rate", "quality_score", "social_engagement_rate",
+        "line_friends", "line_block_rate", "cpo", "coupon_use_rate", "items_per_order", "purchase_frequency", "trial_cvr",
+        "grr", "inventory_turnover", "roi", "rfm", "significance", "data_thresholds",
+    ],
 }
 
 ADDED: dict[str, date] = {k: date.fromisoformat(d) for d, keys in _BATCHES.items() for k in keys}
