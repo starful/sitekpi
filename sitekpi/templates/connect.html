@@ -24,15 +24,15 @@
         <div class="cx-sample-kpi"><span>{{ t("connect.sample.k2", loc) }}</span><strong>2.3%</strong><em class="cx-j mid">{{ t("judge.mid", loc) }}</em></div>
         <div class="cx-sample-kpi is-issue"><span>{{ t("connect.sample.k3", loc) }}</span><strong>14.6%</strong><em class="cx-j down">{{ t("judge.down", loc) }}</em></div>
       </div>
-      <a class="btn primary cx-big cx-sample-cta" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}">{{ t("connect.sample.cta", loc) }}</a>
+      <a class="btn primary cx-big cx-sample-cta" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}" data-funnel-step="connect_start">{{ t("connect.sample.cta", loc) }}</a>
     </section>
     {# ① Google #}
     <section class="card hero cx-hero">
       <div class="cx-login">
         <h2>{{ t("connect.hero.title", loc) }}</h2>
         <p class="meta">{{ t("connect.hero.meta", loc) }}</p>
-        <a class="btn primary cx-big" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}">{{ t("connect.btn.google", loc) }}</a>
-        <a class="cx-demo" href="/samples">{{ t("connect.btn.demo_x", loc) }}</a>
+        <a class="btn primary cx-big" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}" data-funnel-step="connect_start">{{ t("connect.btn.google", loc) }}</a>
+        <a class="cx-demo" href="/samples" data-funnel-step="samples_view">{{ t("connect.btn.demo_x", loc) }}</a>
         {% if not oauth_ready %}<p class="hint">{{ t("connect.hint.demo_oauth", loc) }}</p>{% endif %}
       </div>
       <ul class="cx-safe">
