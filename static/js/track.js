@@ -142,9 +142,16 @@
     return out;
   }
 
+  // /connect → /samples → /pricing 전환 퍼널: 단계 CTA 클릭마다 하나의 이벤트 이름(funnel_step) +
+  // step 파라미터만 쌓는다(페이지뷰·개별 이벤트와는 겹치지 않는 별도 스키마). 기존의 더 구체적인 이벤트
+  // (oauth_start 등)는 그대로 두고 funnel_step은 추가로만 발생한다. pricing_toggle·upgrade_click 단계는
+  // /pricing 페이지가 아직 없어 붙일 CTA가 없다 — 그 페이지가 생기면 같은 data-funnel-step으로 추가한다.
   document.addEventListener("click", (e) => {
     const t = e.target;
     if (!(t instanceof Element)) return;
+    const funnelCta = t.closest("[data-funnel-step]");
+    if (funnelCta) track("funnel_step", Object.assign({ step: funnelCta.dataset.funnelStep }, funnelParams()));
+
     const tagged = t.closest("[data-track]");
     if (tagged) { track(tagged.dataset.track, paramsFrom(tagged)); return; }
 
