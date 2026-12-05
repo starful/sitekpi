@@ -176,7 +176,7 @@ def test_glossary_new_badge_for_30_days():
         box = s.select_one(".gl-news")
         assert f"{n} 語" in box.get_text() and when in box.get_text()
         assert box.select_one("[data-gl-new]")["aria-pressed"] == "false" and box.select_one('a[href="/updates"]')
-    s = BeautifulSoup(render_glossary(locale="ko", rail={}, today=date(2027, 1, 1)), "html.parser")
+    s = BeautifulSoup(render_glossary(locale="ko", rail={}, today=date(2027, 1, 10)), "html.parser")
     assert not s.select(".gl-news") and not s.select(".gl-card[data-new]")
     en = BeautifulSoup(render_glossary(locale="en", rail={}, today=date(2026, 11, 21)), "html.parser")
     assert "40 words added recently" in en.select_one(".gl-news").get_text()

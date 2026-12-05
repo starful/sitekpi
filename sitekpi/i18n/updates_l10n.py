@@ -12,6 +12,7 @@ RELEASES_URL = "https://github.com/starful/sitekpi/releases"
 
 # (anchor, date, version, link to try it or "")
 _ENTRIES = [
+    ("v0-8-3", "2026-12-05", "v0.8.3", "/glossary"),
     ("v0-8-2", "2026-11-27", "v0.8.2", "/glossary"),
     ("v0-8-1", "2026-11-22", "v0.8.1", "/ec"),
     ("v0-8-0", "2026-11-22", "v0.8.0", "/ec"),
@@ -33,6 +34,12 @@ _TEXT: dict[str, dict[str, Any]] = {
         "legend": "新しくできること · 使いやすくなったこと · 直した不具合",
         "dev": "開発者向けのくわしい記録（変更したコードの一覧）は {link} にあります。",
         "entries": [
+            ("指標辞典に 20 語を追加", [
+                ("new", "表示の速さとサイトの健康: FCP · Core Web Vitals 合格率 · 404 エラー率 · 外部リンククリック率 · 動画完了率。"),
+                ("new", "広告と SNS · LINE: 品質スコア · SNS エンゲージメント率 · LINE 友だち数 · LINE ブロック率 · CPO · ROI。"),
+                ("new", "売上とお客さま: クーポン利用率 · 平均購入点数 · 購入頻度 · 無料トライアル転換率 · GRR · 在庫回転率。"),
+                ("new", "見方: RFM 分析 · 有意差 · データのしきい値（GA4）。"),
+            ]),
             ("指標辞典に 10 語を追加", [
                 ("new", "指名検索数 · TTFB（サーバー応答時間）· インプレッションシェア · 成果までの日数。"),
                 ("new", "F2転換率 · 休眠復帰率 · MQL · 流通総額（GMV）· アトリビューション · 被リンク。"),
@@ -93,6 +100,12 @@ _TEXT: dict[str, dict[str, Any]] = {
         "legend": "Something new you can do · easier to use · a bug fixed",
         "dev": "The detailed record for developers (every code change) is on {link}.",
         "entries": [
+            ("20 more words in the glossary", [
+                ("new", "Speed and site health: FCP · Core Web Vitals pass rate · 404 error rate · outbound click rate · video completion rate."),
+                ("new", "Ads, social and LINE: Quality Score · social engagement rate · LINE friends · LINE block rate · CPO · ROI."),
+                ("new", "Sales and customers: coupon redemption · items per order · purchase frequency · trial conversion · GRR · inventory turnover."),
+                ("new", "Ways of looking: RFM analysis · statistical significance · data thresholds (GA4)."),
+            ]),
             ("10 more words in the glossary", [
                 ("new", "Branded searches · TTFB (server response time) · impression share · days to conversion."),
                 ("new", "F2 conversion rate · reactivation rate · MQL · GMV · attribution · backlinks."),
@@ -153,6 +166,12 @@ _TEXT: dict[str, dict[str, Any]] = {
         "legend": "새로 할 수 있는 것 · 쓰기 편해진 것 · 고친 문제",
         "dev": "개발자용 자세한 기록(바뀐 코드 목록)은 {link}에 있어요.",
         "entries": [
+            ("지표 사전에 20개 추가", [
+                ("new", "속도와 사이트 상태: FCP · Core Web Vitals 통과율 · 404 오류율 · 외부 링크 클릭률 · 동영상 완료율."),
+                ("new", "광고·SNS·LINE: 품질평가점수 · SNS 참여율 · LINE 친구 수 · LINE 차단율 · CPO · ROI."),
+                ("new", "매출과 고객: 쿠폰 사용률 · 주문당 평균 구매 수 · 구매 빈도 · 무료 체험 전환율 · GRR · 재고 회전율."),
+                ("new", "보는 법: RFM 분석 · 유의차 · 데이터 임계값(GA4)."),
+            ]),
             ("지표 사전에 10개 추가", [
                 ("new", "지명 검색 수 · TTFB(서버 응답 시간) · 노출 점유율 · 성과까지 걸린 일수."),
                 ("new", "F2 전환율 · 휴면 복귀율 · MQL · 거래액(GMV) · 기여(어트리뷰션) · 백링크."),
