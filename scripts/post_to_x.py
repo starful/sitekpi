@@ -20,6 +20,8 @@ import frontmatter
 import tweepy
 from dotenv import load_dotenv
 
+from utm import with_utm  # scripts/utm.py (this script runs from scripts/)
+
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -123,6 +125,8 @@ def load_posts() -> list[dict]:
         if not slug or not body:
             continue
         url = str(post.get("url") or SITE_URL).strip() or SITE_URL
+        # docs/marketing/UTM.md: X posts → source x · medium social · campaign x_post · content = draft slug
+        url = with_utm(url, source="x", medium="social", campaign="x_post", content=slug)
         image = str(post.get("image") or "").strip()
         tags_raw = post.get("tags") or []
         if isinstance(tags_raw, str):

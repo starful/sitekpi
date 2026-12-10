@@ -53,3 +53,7 @@ tags:
 DRY_RUN=1 python3 scripts/post_to_x.py
 SLUG=glossary-signup-cvr DRY_RUN=1 python3 scripts/post_to_x.py
 ```
+
+## Links
+
+Put the plain address in `url:` (e.g. `https://sitekpi.net/glossary`). `scripts/post_to_x.py` adds UTM tags when posting (`utm_source=x&utm_medium=social&utm_campaign=x_post&utm_content=<slug>`); rules: `docs/marketing/UTM.md`.
