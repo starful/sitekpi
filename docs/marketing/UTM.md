@@ -1,0 +1,28 @@
+# UTM 규칙 (SiteKPI 바깥에 거는 링크)
+
+2026-12-10 · GA4에서 「세션 소스 / 매체 / 캠페인」으로 보인다. HQ 「SiteKPI 이용자」의 `from`은 지금 다른 사이트의 도메인만 보므로, UTM이 붙은 방문도 X 앱 등에서는 「직접」으로 보일 수 있다 — 출처는 GA4에서 본다.
+
+## 규칙 3개
+
+1. **아래 표의 값만 쓴다.** 소문자, 영어, 띄어쓰기 없이 `_`. 표에 없는 경로가 생기면 먼저 이 표에 한 줄 추가.
+2. **사이트 안의 링크에는 붙이지 않는다.** (내부 링크에 붙이면 GA4가 새 방문으로 세어 숫자가 망가진다)
+3. **같은 경로 안에서 무엇을 구분하고 싶으면 `utm_content`.** 게시물 슬러그, 버튼 위치 등.
+
+## 값 표
+
+| 경로 | utm_source | utm_medium | utm_campaign | utm_content | 붙이는 곳 |
+|---|---|---|---|---|---|
+| X 자동 게시 | `x` | `social` | `x_post` | 초안 슬러그 (`content/x/*.md`) | 자동: `scripts/post_to_x.py` → `scripts/utm.py` |
+| 보드 공유 링크 | `sitekpi_share` | `share` | `board_share` | — | 자동: `sitekpi/share.py` |
+| Google 검색 광고 | `google` | `cpc` | `ga4_intent_14d` (캠페인마다) | 광고 그룹 (선택) | 손으로: Google 광고의 최종 URL |
+| (예약) LINE | `line` | `social` | 캠페인 이름 | — | 손으로 |
+| (예약) 주간 메일 | `mail` | `email` | `weekly` · `change` · `effect` | — | 메일 구현 때 (`docs/design/weekly-mail.md`) |
+| (예약) Reddit 등 | 사이트 이름 | `social` | 캠페인 이름 | 게시물 | 손으로 |
+
+## 손으로 붙일 때
+
+`https://sitekpi.net/경로?utm_source=…&utm_medium=…&utm_campaign=…` — 이미 `?`가 있으면 `&`로 이어 붙인다. 붙인 뒤 시크릿 창에서 열어 GA4 실시간 보고서의 「소스/매체」에 나오는지 확인.
+
+## X 초안을 쓸 때
+
+`url:`에는 **UTM 없이** 주소만 쓴다(`https://sitekpi.net/glossary`). 게시할 때 스크립트가 자동으로 붙인다. 이미 `utm_`가 있으면 손대지 않는다.
