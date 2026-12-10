@@ -41,6 +41,7 @@ PARAM_KEYS = frozenset({
     "screen", "location", "mode", "purpose", "details", "period", "first_in_session", "metric", "industry",
     "behavior", "category", "cta", "reason", "vote", "has_comment", "language", "change", "from_guess",
     "faq_id", "search_term", "method", "tab", "template", "step",
+    "utm_source", "utm_medium", "utm_campaign", "utm_content",
 })
 
 # survey: question → allowed answers (labels for HQ in Korean; the card itself is in i18n/strings.py survey.*)
@@ -64,6 +65,26 @@ FUNNEL: tuple[tuple[str, Any], ...] = (
     ("내 보드", lambda r: r["e"] == "board_view" and r["p"].get("mode") in ("live", "demo")),
     ("AI 프롬프트 복사", lambda r: r["e"] == "ai_prompt_copy"),
 )
+# UTM source (docs/marketing/UTM.md) → HQ label; unknown sources show as written
+UTM_KO = {"x": "X", "sitekpi_share": "보드 공유 링크", "google": "Google", "line": "LINE", "mail": "메일",
+          "reddit": "Reddit"}
+
+
+def _origin(rows: list[dict[str, Any]]) -> str:
+    """Where a visitor came from: the first UTM-tagged page view, else the first other site, else 직접."""
+    for r in rows:
+        src = (r.get("p") or {}).get("utm_source")
+        if r["e"] == "pv" and src:
+            p = r["p"]
+            label = UTM_KO.get(src, src)
+            if src == "google" and p.get("utm_medium") == "cpc":
+                label = "Google 광고"
+            detail = p.get("utm_content") or p.get("utm_campaign") or ""
+            return f"{label} · {detail}" if detail else label
+    ref = next((r["ref"] for r in rows if r["ref"]), "")
+    return ref or "직접"
+
+
 # story_reach (track.js): the board's chapters in reading order → HQ label
 STORY_KO = (("q0", "0 総評"), ("qch", "なぜ変わった"), ("qb", "誰が"), ("q2", "どこで離れている"),
             ("q3", "どこがおかしい"), ("q4", "どうする"), ("q5", "効いた？"), ("qsum", "まとめ"),
@@ -366,6 +387,16 @@ def _sessions(ats: Iterable[int]) -> int:
     return n
 
 
+def sources(by_vid: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Visitors per origin (UTM source label, other site, or 직접), most first. Detail after 「 · 」 is dropped."""
+    counts: dict[str, int] = defaultdict(int)
+    for rows in by_vid.values():
+        counts[_origin(rows).split(" · ", 1)[0]] += 1
+    total = sum(counts.values())
+    return [{"label": k, "n": n, "pct": f"{round(n / total * 100)}%"}
+            for k, n in sorted(counts.items(), key=lambda kv: -kv[1])]
+
+
 def story_reach(by_vid: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
     """How many board viewers reached each chapter (story_reach), in reading order."""
     viewers = [rows for rows in by_vid.values() if any(r["e"] == "board_view" for r in rows)]
@@ -449,7 +480,7 @@ def summarize(events: list[dict[str, Any]], surveys: list[dict[str, Any]], *, da
     people = []
     for vid, rows in sorted(by_vid.items(), key=lambda kv: -kv[1][-1]["at"])[:100]:
         first = rows[0]
-        ref = next((r["ref"] for r in rows if r["ref"]), "")
+        origin = _origin(rows)
         s = survey_by.get(vid) or {}
         ans = s.get("answers") or {}
         did = [m for m, pred in MILESTONES if has(rows, pred)]
@@ -459,11 +490,12 @@ def summarize(events: list[dict[str, Any]], surveys: list[dict[str, Any]], *, da
             steps.append({"at": _hm(r["at"]), "what": what, "where": where, "tone": tone})
         people.append({
             "id": _short(vid), "first": _md_hm(first["at"]), "last": _md_hm(rows[-1]["at"]),
-            "from": ref or "직접", "why": SURVEY["goal"].get(ans.get("goal", ""), "—"),
+            "from": origin, "why": SURVEY["goal"].get(ans.get("goal", ""), "—"),
             "role": SURVEY["role"].get(ans.get("role", ""), ""), "did": " · ".join(did) or "둘러봄",
             "visits": _sessions(r["at"] for r in rows), "lang": first.get("lang", ""), "steps": steps,
         })
     return {"days": days, "generated_at": _md_hm(now), "kpis": kpis, "funnel": funnel, "stuck": stuck,
             "survey": survey, "answered": len(in_period_survey), "wishes": wishes, "visitors": people,
+            "sources": sources(by_vid),
             "story": story_reach(by_vid), "feedback": feedback_summary(feedback or []),
             "keep_days": KEEP_DAYS}

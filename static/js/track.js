@@ -64,7 +64,17 @@
   // page view for the visitor log only (GA4 counts page_view itself); referrer: other sites only, host only
   let ref = "";
   try { const r = document.referrer ? new URL(document.referrer) : null; if (r && r.host !== location.host) ref = r.origin; } catch (e) { /* bad url */ }
-  log("pv", { screen: screen }, ref);
+  // UTM tags of the landing URL (docs/marketing/UTM.md) → the visitor log, so HQ can tell 「X」 from 「直接」
+  // (the X app often drops the referrer). Only SiteKPI's own tag values: short, lower-case keys.
+  const pvParams = { screen: screen };
+  try {
+    const q = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach((k) => {
+      const v = (q.get(k) || "").toLowerCase();
+      if (/^[a-z0-9._-]{1,60}$/.test(v)) pvParams[k] = v;
+    });
+  } catch (e) { /* old browser */ }
+  log("pv", pvParams, ref);
 
   // Activation funnel params: not wired to real data yet (no accounts/plan concept in the app, and
   // the GA4 property id must never leave the browser — see the rule above). track() drops them when empty.

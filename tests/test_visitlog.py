@@ -147,3 +147,37 @@ def test_feedback_read_since_local_jsonl(tmp_path, monkeypatch):
         json.dumps({"at": 5, "comment": "old"}) + "\nnot json\n" + json.dumps({"at": 20, "comment": "new"}) + "\n",
         encoding="utf-8")
     assert [r["comment"] for r in feedback.read_since(10)] == ["new"]
+
+
+def test_hq_origin_reads_utm_tags_before_the_referrer():
+    """X app visits carry no referrer: the landing URL's UTM tags (track.js → pv params) name the source."""
+    now = int(time.time())
+    ev = lambda vid, t, e, ref="", **p: {"vid": vid, "at": now - t, "e": e, "p": p, "path": "/", "ref": ref, "lang": "ja"}
+    a, b, c, d = "a1" * 12, "b2" * 12, "c3" * 12, "d4" * 12
+    events = [
+        ev(a, 90, "pv", screen="samples", utm_source="x", utm_medium="social", utm_campaign="x_post",
+           utm_content="two-yardsticks"),
+        ev(b, 80, "pv", screen="home", utm_source="google", utm_medium="cpc", utm_campaign="ga4_intent_14d"),
+        ev(c, 70, "pv", ref="https://qiita.com", screen="home"),
+        ev(d, 60, "pv", screen="home"),
+        ev(d, 50, "pv", screen="glossary"),
+    ]
+    out = visitlog.summarize(events, [], days=7, now=now)
+    who = {v["id"]: v["from"] for v in out["visitors"]}
+    assert who["a1a1"] == "X · two-yardsticks" and who["b2b2"] == "Google 광고 · ga4_intent_14d"
+    assert who["c3c3"] == "https://qiita.com" and who["d4d4"] == "직접"
+    assert {s["label"]: s["n"] for s in out["sources"]} == {"X": 1, "Google 광고": 1, "https://qiita.com": 1, "직접": 1}
+
+
+def test_events_endpoint_keeps_utm_params(client=None):
+    from fastapi.testclient import TestClient
+
+    from main import app
+
+    c = TestClient(app)
+    store = visitlog.get_store()
+    before = len(store.events_since(0))
+    c.post("/events", json={"events": [{"e": "pv", "p": {"screen": "home", "utm_source": "x", "utm_content": "abc"}}],
+                            "path": "/", "lang": "ja"})
+    rows = store.events_since(0)[before:]
+    assert rows and rows[-1]["p"]["utm_source"] == "x" and rows[-1]["p"]["utm_content"] == "abc"
