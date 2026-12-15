@@ -1,6 +1,6 @@
 # X post drafts (SiteKPI)
 
-Markdown drafts for the `@sitekpi` account. GitHub Actions (`.github/workflows/post_to_x.yml`) picks one unpublished file and posts it (Tue/Thu 08:00 JST, or manual run).
+Markdown drafts for the `@sitekpi` account. GitHub Actions (`.github/workflows/post_to_x.yml`) picks one unpublished file and posts it (Tue/Thu mornings JST — tries at 05:17, 06:17 and 07:17 because GitHub starts scheduled runs late; the first that runs posts — or manual run).
 
 ## Direction
 

@@ -53,11 +53,21 @@
   addEventListener("pagehide", flush);
   addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
 
+  // 内部 (operator) browser: open sitekpi.net/?internal=1 once (?internal=0 to undo). Every event then carries
+  // internal=1, HQ leaves it out (visitlog.classify) and GA4 gets traffic_type=internal for its data filter.
+  let internal = false;
+  try {
+    const iq = new URLSearchParams(location.search).get("internal");
+    if (iq === "1") localStorage.setItem("sk_internal", "1");
+    if (iq === "0") localStorage.removeItem("sk_internal");
+    internal = localStorage.getItem("sk_internal") === "1";
+  } catch (e) { /* private mode */ }
+
   function track(event, params) {
     const row = Object.assign({ screen: screen }, params || {});
     Object.keys(row).forEach((k) => { if (row[k] === undefined || row[k] === "") delete row[k]; });
-    send("event", event, row);
-    log(event, row);
+    send("event", event, internal ? Object.assign({ traffic_type: "internal" }, row) : row);
+    log(event, internal ? Object.assign({ internal: "1" }, row) : row);
   }
   window.SiteKPITrack = track;
 
@@ -66,7 +76,7 @@
   try { const r = document.referrer ? new URL(document.referrer) : null; if (r && r.host !== location.host) ref = r.origin; } catch (e) { /* bad url */ }
   // UTM tags of the landing URL (docs/marketing/UTM.md) → the visitor log, so HQ can tell 「X」 from 「直接」
   // (the X app often drops the referrer). Only SiteKPI's own tag values: short, lower-case keys.
-  const pvParams = { screen: screen };
+  const pvParams = internal ? { screen: screen, internal: "1" } : { screen: screen };
   try {
     const q = new URLSearchParams(location.search);
     ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach((k) => {

@@ -41,7 +41,7 @@ PARAM_KEYS = frozenset({
     "screen", "location", "mode", "purpose", "details", "period", "first_in_session", "metric", "industry",
     "behavior", "category", "cta", "reason", "vote", "has_comment", "language", "change", "from_guess",
     "faq_id", "search_term", "method", "tab", "template", "step",
-    "utm_source", "utm_medium", "utm_campaign", "utm_content",
+    "utm_source", "utm_medium", "utm_campaign", "utm_content", "internal",
 })
 
 # survey: question → allowed answers (labels for HQ in Korean; the card itself is in i18n/strings.py survey.*)
@@ -312,7 +312,7 @@ def hq_users(request: Request, days: int = 7) -> Response:
     from sitekpi.feedback import read_since
 
     return JSONResponse(summarize([r for r in events if r["at"] >= since], surveys, days=days, now=now,
-                                  prev_visitors=len({r["vid"] for r in events if r["at"] < since}),
+                                  prev_visitors=len(real_visitors([r for r in events if r["at"] < since])),
                                   feedback=read_since(since)))
 
 
@@ -429,12 +429,58 @@ def feedback_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "by_screen": bucket("screen"), "by_section": bucket("section")[:15], "notes": notes}
 
 
-def summarize(events: list[dict[str, Any]], surveys: list[dict[str, Any]], *, days: int, now: int,
-              prev_visitors: int = 0, feedback: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    """Everything the HQ popup shows (labels in Korean, times in JST). Pure: easy to test."""
+# --- who counts: not the operator, not a crawler ----------------------------------------------------------
+# 「内部」: a browser that opened sitekpi.net/?internal=1 once (track.js keeps it in localStorage and tags every
+# event internal=1). 「봇 의심」: a passive one-page visit (no click, no form, one session) that arrived in a
+# burst — BURST_N or more such visits within BURST_SEC. Crawlers that run JavaScript but drop cookies look
+# like this (2026-12-05: 90 "visitors" in 10 minutes, one sample board each). Both are left out of every
+# number HQ shows and counted in ``excluded``.
+PASSIVE = frozenset({"pv", "board_view", "first_board_view", "story_reach", "survey_view"})
+BURST_N = 8
+BURST_SEC = 600
+
+
+def classify(by_vid: dict[str, list[dict[str, Any]]]) -> dict[str, str]:
+    """vid → "internal" | "bot" for visitors to leave out (everyone else is a real visitor)."""
+    out: dict[str, str] = {}
+    passive: list[tuple[int, str]] = []
+    for vid, rows in by_vid.items():
+        if any((r.get("p") or {}).get("internal") == "1" for r in rows):
+            out[vid] = "internal"
+        elif all(r["e"] in PASSIVE for r in rows) and _sessions(r["at"] for r in rows) == 1 \
+                and sum(1 for r in rows if r["e"] == "pv") <= 1:
+            passive.append((rows[0]["at"], vid))
+    passive.sort()
+    j = 0
+    for i, (at, _vid) in enumerate(passive):  # sliding window: who sits in a window holding ≥ BURST_N
+        while passive[j][0] < at - BURST_SEC:
+            j += 1
+        if i - j + 1 >= BURST_N:
+            for _at, v in passive[j:i + 1]:
+                out[v] = "bot"
+    return out
+
+
+def real_visitors(events: list[dict[str, Any]]) -> set[str]:
     by_vid: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in events:
         by_vid[r["vid"]].append(r)
+    skip = classify(by_vid)
+    return {v for v in by_vid if v not in skip}
+
+
+def summarize(events: list[dict[str, Any]], surveys: list[dict[str, Any]], *, days: int, now: int,
+              prev_visitors: int = 0, feedback: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Everything the HQ popup shows (labels in Korean, times in JST). Pure: easy to test."""
+    all_by_vid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in events:
+        all_by_vid[r["vid"]].append(r)
+    skip = classify(all_by_vid)
+    excluded = {"bot": sum(1 for k in skip.values() if k == "bot"),
+                "internal": sum(1 for k in skip.values() if k == "internal")}
+    by_vid = {v: rows for v, rows in all_by_vid.items() if v not in skip}
+    surveys = [s for s in surveys if s["vid"] not in skip]
+    feedback = [f for f in (feedback or []) if not f.get("internal")]
     survey_by = {s["vid"]: s for s in surveys}
     visitors = len(by_vid)
     in_period_survey = [s for s in surveys if s["vid"] in by_vid or s["at"] >= now - days * 86400]
@@ -446,7 +492,9 @@ def summarize(events: list[dict[str, Any]], surveys: list[dict[str, Any]], *, da
     connected = sum(1 for rows in by_vid.values() if has(rows, lambda r: r["e"] == "login"))
     pct = lambda n, d: f"{round(n / d * 100)}%" if d else "—"
     kpis = [
-        {"label": "방문자", "value": visitors, "unit": "명", "note": f"이전 {days}일 {prev_visitors}명"},
+        {"label": "방문자", "value": visitors, "unit": "명",
+         "note": f"이전 {days}일 {prev_visitors}명"
+                 + (f" · 제외: 봇 의심 {excluded['bot']} · 내부 {excluded['internal']}" if any(excluded.values()) else "")},
         {"label": "보드를 본 사람", "value": board, "unit": "명", "note": f"방문자의 {pct(board, visitors)}"},
         {"label": "GA4 연결", "value": connected, "unit": "명", "note": f"방문자의 {pct(connected, visitors)}"},
         {"label": "설문에 답한 사람", "value": len(in_period_survey), "unit": "명",
@@ -498,4 +546,4 @@ def summarize(events: list[dict[str, Any]], surveys: list[dict[str, Any]], *, da
             "survey": survey, "answered": len(in_period_survey), "wishes": wishes, "visitors": people,
             "sources": sources(by_vid),
             "story": story_reach(by_vid), "feedback": feedback_summary(feedback or []),
-            "keep_days": KEEP_DAYS}
+            "excluded": excluded, "keep_days": KEEP_DAYS}
