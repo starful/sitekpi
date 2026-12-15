@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Post one SiteKPI draft from content/x/ to X (@sitekpi).
 
-Used by .github/workflows/post_to_x.yml (Tue/Thu 08:00 JST).
+Used by .github/workflows/post_to_x.yml (Tue/Thu mornings JST: tries at 05:17 · 06:17 · 07:17, first one posts).
 Drafts are markdown with optional image / url / tags front matter.
 """
 

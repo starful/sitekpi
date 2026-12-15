@@ -26,3 +26,7 @@
 ## X 초안을 쓸 때
 
 `url:`에는 **UTM 없이** 주소만 쓴다(`https://sitekpi.net/glossary`). 게시할 때 스크립트가 자동으로 붙인다. 이미 `utm_`가 있으면 손대지 않는다.
+
+## 내부 방문 빼기
+
+운영자·테스트용 브라우저는 한 번 `https://sitekpi.net/?internal=1`을 열어 둔다(되돌리기: `?internal=0`). 그 브라우저의 방문은 HQ 숫자에서 빠지고(`excluded.internal`), GA4에는 `traffic_type=internal`이 붙는다. 브라우저·기기마다 따로 한 번씩.

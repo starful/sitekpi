@@ -181,3 +181,26 @@ def test_events_endpoint_keeps_utm_params(client=None):
                             "path": "/", "lang": "ja"})
     rows = store.events_since(0)[before:]
     assert rows and rows[-1]["p"]["utm_source"] == "x" and rows[-1]["p"]["utm_content"] == "abc"
+
+
+def test_bots_in_a_burst_and_internal_browsers_are_left_out():
+    """12-05: 90 one-page 'visitors' in 10 minutes (a crawler dropping cookies). They and the operator's
+    own browser (?internal=1) are counted in ``excluded``, not in any number."""
+    now = int(time.time())
+    ev = lambda vid, t, e, **p: {"vid": vid, "at": now - t, "e": e, "p": p, "path": "/", "ref": "", "lang": "ja"}
+    events = []
+    for i in range(10):  # crawler: 10 passive one-page visits within 5 minutes
+        v = f"{i:02d}" * 12
+        events += [ev(v, 3000 - i * 30, "pv", screen="board"), ev(v, 3000 - i * 30, "board_view", mode="sample"),
+                   ev(v, 2999 - i * 30, "story_reach", step="q0")]
+    owner = "ab" * 12
+    events += [ev(owner, 900, "pv", screen="home", internal="1"), ev(owner, 800, "login", internal="1")]
+    real1, real2 = "c1" * 12, "c2" * 12
+    events += [ev(real1, 600, "pv", screen="home"), ev(real1, 590, "cta_click", cta="samples"),
+               ev(real2, 200, "pv", screen="glossary")]  # a lone passive visit is not a burst → real
+    out = visitlog.summarize(sorted(events, key=lambda r: r["at"]), [], days=7, now=now)
+    assert out["excluded"] == {"bot": 10, "internal": 1}
+    assert out["kpis"][0]["value"] == 2 and "봇 의심 10" in out["kpis"][0]["note"]
+    assert {v["id"] for v in out["visitors"]} == {"c1c1", "c2c2"}
+    assert out["kpis"][2]["value"] == 0  # the owner's GA4 connection does not count
+    assert all(r["n"] == 0 for r in out["story"])
