@@ -26,7 +26,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Pl
 .hp-mock-k { font-size: 0.75rem !important; color: #9aa0a6 !important; margin-bottom: 6px !important; }
 .hp-mock-t { font-size: 1.125rem !important; color: #fff !important; margin-bottom: 4px !important; }
 .hp-mock-b { font-size: 0.8125rem !important; color: #bdc1c6 !important; margin-bottom: 16px !important; }
-.hp-mock-btns { display: flex; justify-content: flex-end; gap: 10px; align-items: center; font-size: 0.8125rem; font-weight: 700; }
+.hp-mock-btns { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 0.8125rem; font-weight: 700; }
 .hp-mock-go { color: #8ab4f8; border: 2px solid #f59e0b; border-radius: 8px; padding: 4px 10px; }
 .hp-mock-back { background: #8ab4f8; color: #202124; border-radius: 999px; padding: 6px 14px; }
 .hp-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

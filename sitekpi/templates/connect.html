@@ -11,7 +11,29 @@
     {% if error %}<div class="banner err">{{ error }}</div>{% endif %}
 
     {% if not connected %}
-    {# 見本 KPI: GA4 未接続でも先に見せる。接続すると not connected が外れて自動的に消える #}
+    {# ① Google — the only connect button on the page; Google's warning screen is explained before it #}
+    <section class="card hero cx-hero">
+      <div class="cx-login">
+        <h2>{{ t("connect.hero.title", loc) }}</h2>
+        <p class="meta">{{ t("connect.hero.meta", loc) }}</p>
+        {% if oauth_ready %}
+        <div class="cx-unverified" role="note">
+          <b>{{ t("connect.unverified_t", loc) }}</b>
+          <span>{{ t("connect.unverified_p", loc)|safe }}</span>
+          <a href="/help#connect">{{ t("connect.unverified_link", loc) }} →</a>
+        </div>
+        {% endif %}
+        <a class="btn primary cx-big" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}" data-funnel-step="connect_start">{{ t("connect.btn.google", loc) }}</a>
+        {% if not oauth_ready %}<p class="hint">{{ t("connect.hint.demo_oauth", loc) }}</p>{% endif %}
+      </div>
+      <ul class="cx-safe">
+        {% for k in ("connect.safe1", "connect.safe2", "connect.safe3") %}
+        <li><span aria-hidden="true">✓</span><span>{{ t(k, loc)|safe }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {# 見本 KPI: ログインの下に見せる。接続すると not connected が外れて自動的に消える #}
     <section class="card cx-sample" aria-labelledby="cx-sample-title">
       <div class="cx-sample-head">
         <h2 id="cx-sample-title">{{ t("connect.sample.title", loc) }}</h2>
@@ -24,30 +46,8 @@
         <div class="cx-sample-kpi"><span>{{ t("connect.sample.k2", loc) }}</span><strong>2.3%</strong><em class="cx-j mid">{{ t("judge.mid", loc) }}</em></div>
         <div class="cx-sample-kpi is-issue"><span>{{ t("connect.sample.k3", loc) }}</span><strong>14.6%</strong><em class="cx-j down">{{ t("judge.down", loc) }}</em></div>
       </div>
-      <a class="btn primary cx-big cx-sample-cta" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}" data-funnel-step="connect_start">{{ t("connect.sample.cta", loc) }}</a>
+      <a class="cx-demo" href="/samples" data-funnel-step="samples_view">{{ t("connect.btn.demo_x", loc) }}</a>
     </section>
-    {# ① Google #}
-    <section class="card hero cx-hero">
-      <div class="cx-login">
-        <h2>{{ t("connect.hero.title", loc) }}</h2>
-        <p class="meta">{{ t("connect.hero.meta", loc) }}</p>
-        <a class="btn primary cx-big" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}" data-funnel-step="connect_start">{{ t("connect.btn.google", loc) }}</a>
-        <a class="cx-demo" href="/samples" data-funnel-step="samples_view">{{ t("connect.btn.demo_x", loc) }}</a>
-        {% if not oauth_ready %}<p class="hint">{{ t("connect.hint.demo_oauth", loc) }}</p>{% endif %}
-      </div>
-      <ul class="cx-safe">
-        {% for k in ("connect.safe1", "connect.safe2", "connect.safe3") %}
-        <li><span aria-hidden="true">✓</span><span>{{ t(k, loc)|safe }}</span></li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% if oauth_ready %}
-    <div class="cx-unverified" role="note">
-      <span aria-hidden="true" class="cx-unverified-i">⚠️</span>
-      <span><b>{{ t("connect.unverified_t", loc) }}</b><br>{{ t("connect.unverified_p", loc)|safe }}</span>
-      <a href="/help#connect">{{ t("connect.unverified_link", loc) }} →</a>
-    </div>
-    {% endif %}
 
     {% elif not selected %}
     {# ② property #}
@@ -70,7 +70,7 @@
         </div>
         <p class="meta cx-note">{{ t("connect.flow_note", loc) }}</p>
       </form>
-      {% else %}
+      {% elif not list_failed %}
       <p class="note">{{ t("connect.no_property_meta", loc) }}</p>
       {% endif %}
       <form method="post" action="/connect/disconnect" class="row"><button type="submit" class="ghost small">{{ t("connect.other_account", loc) }}</button></form>

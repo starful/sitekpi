@@ -9,6 +9,16 @@ Google 공식 안내: sensitive scope 심사는 **최대 10일 정도** 걸린�
 
 ---
 
+## 현재 상태 (2026-12-30 확인)
+
+- 게시 상태는 「테스트 중」, 테스트 사용자는 1명이다. 다른 사람은 Google 화면에서 막혀 연결할 수 없다. 심사는 신청한 적이 없다.
+- 순서: ① 사용자 지원 이메일을 공개해도 되는 주소로 바꾸기 → ② 「앱 게시」 → ③ 실제 경고 화면을 보고 안내 문구 확인·배포 → ④ 데모 영상 녹화 → ⑤ 심사 신청.
+- 「앱 게시」만 해도 누구나 연결할 수 있다. 심사가 끝날 때까지는 경고 화면이 나오고, 프로젝트 전체 기간에 100명까지다. 이 수는 되돌릴 수 없다. ([Audience](https://support.google.com/cloud/answer/15549945))
+- 지원 이메일은 동의 화면에 보인다. 로그인한 Google 계정 주소이거나, 그 계정이 관리하는 Google 그룹이어야 한다. ([Branding](https://support.google.com/cloud/answer/15549049))
+- `analytics.readonly`의 단계는 공식 문서에 적혀 있지 않다. 콘솔 「데이터 액세스」에서 「민감한 범위」인지 확인한다. 공식 문서의 민감한 범위 심사는 영업일 10일 정도, 보장은 없다.
+- 도메인: `sitekpi.net` DNS에 `google-site-verification` 기록이 있다. Search Console의 소유 계정이 Cloud 프로젝트 소유자·편집자인지는 콘솔에서 확인한다.
+- 처리방침(ja/en/ko)에는 아래 2번 항목이 모두 들어 있다. 심사가 끝나면 `connect.unverified_*`, 도움말 `connect_*`, 랜딩의 안내 문구를 지운다.
+
 ## 0. 먼저 정해야 하는 것 (막히는 항목)
 
 - [ ] **운영자명 · 소재지** (`OPERATOR_NAME` · `OPERATOR_ADDRESS`) — 처리방침·약관이 지금 중립 문구. 심사자는 처리방침에서 운영 주체를 본다. 정해지면 `OPERATOR_NAME=… OPERATOR_ADDRESS=… ./deploy.sh`.

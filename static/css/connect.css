@@ -447,7 +447,6 @@ button.choice.ind-choice { padding: 14px 30px 14px 16px; }
 .cx-sample-kpi { padding: 14px; border-radius: 12px; background: #f6f8fc; border: 1px solid var(--line); }
 .cx-sample-kpi span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .cx-sample-kpi strong { font-family: "DM Sans", "Noto Sans JP", sans-serif; font-size: 1.4rem; font-weight: 800; }
-.cx-sample-cta { display: inline-flex; }
 .cx-sample-lead { margin: 12px 0 0; font-size: 0.9375rem; font-weight: 700; line-height: 1.6; }
 .cx-sample-kpi.is-issue strong { color: var(--down, #b45309); }
 .cx-j { display: inline-block; margin-top: 4px; font-style: normal; font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
@@ -461,13 +460,13 @@ button.choice.ind-choice { padding: 14px 30px 14px 16px; }
 }
 
 /* GA4 をつなぐ: login + reassurance side by side */
-.cx-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; padding: 28px; }
+.cx-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px; padding: 28px; }
 .cx-login { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .cx-login h2, .cx-login .meta { margin: 0; }
 .cx-big { min-height: 48px; padding: 0 22px; font-size: 0.95rem; font-weight: 800; border-radius: 12px; display: inline-flex; align-items: center; }
 .cx-demo { font-size: 0.875rem; font-weight: 700; text-decoration: none; color: #1d4ed8; }
 .cx-demo:hover { text-decoration: underline; }
-.cx-safe { list-style: none; margin: 0; padding: 18px 20px; background: #f8fafc; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; font-size: 0.8125rem; line-height: 1.6; color: #334155; }
+.cx-safe { align-self: start; list-style: none; margin: 0; padding: 18px 20px; background: #f8fafc; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; font-size: 0.8125rem; line-height: 1.6; color: #334155; }
 .cx-safe li { display: flex; gap: 10px; }
 .cx-safe li > span:first-child { color: #0f766e; font-weight: 800; }
 .cx-pick-foot { display: flex; justify-content: flex-end; border-top: 1px solid #eef1f5; padding-top: 16px; }
@@ -475,7 +474,6 @@ button.choice.ind-choice { padding: 14px 30px 14px 16px; }
 .prop { min-height: 60px; }
 
 /* the Google "unverified app" screen, explained before the user meets it */
-.cx-unverified { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-top: 16px; background: #fffaf3; border: 1px solid #f3d9b5; border-radius: 14px; padding: 16px 20px; font-size: 0.875rem; line-height: 1.65; color: #3d2f1c; }
-.cx-unverified-i { font-size: 1.375rem; }
-.cx-unverified a { font-size: 0.8125rem; font-weight: 700; white-space: nowrap; text-decoration: none; }
-@media (max-width: 640px) { .cx-unverified { grid-template-columns: 1fr; } }
+.cx-unverified { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; background: #fffaf3; border: 1px solid #f3d9b5; border-radius: 12px; padding: 14px 16px; font-size: 0.875rem; line-height: 1.65; color: #3d2f1c; }
+.cx-unverified a { font-size: 0.8125rem; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+.cx-unverified a:hover { text-decoration: underline; }

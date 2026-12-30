@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import secrets
 from typing import Any
 from urllib.parse import urlsplit
@@ -34,6 +35,7 @@ from sitekpi.session import regenerate_session
 from sitekpi.views.connect import render_connect_page
 
 router = APIRouter(tags=["ga4-connect"])
+log = logging.getLogger(__name__)
 
 def _page_from_request(request: Request, error: str | None = None) -> HTMLResponse:
     from sitekpi.packs import INDUSTRIES, packs_by_category
@@ -46,6 +48,7 @@ def _page_from_request(request: Request, error: str | None = None) -> HTMLRespon
     selected = session.get("ga4_property")
     properties: list[dict[str, str]] = []
     err = error
+    list_failed = False
     loc = get_locale(session)
     sel = selection(session)
 
@@ -56,8 +59,17 @@ def _page_from_request(request: Request, error: str | None = None) -> HTMLRespon
         if creds:
             try:
                 properties = list_properties(creds)
-            except Exception as exc:  # noqa: BLE001
-                err = t("connect.err.list_props", loc, exc=exc)
+            except Exception as exc:  # noqa: BLE001 — the reason goes to the log, not to the visitor
+                log.warning("GA4 property list failed: %s", type(exc).__name__)
+                err = t("connect.err.list_props", loc)
+                list_failed = True
+        elif not session.get("ga4_credentials"):
+            # the grant was revoked or expired: back to step 1, not an empty property list
+            connected = False
+            err = err or t("connect.err.expired", loc)
+        else:
+            err = t("connect.err.list_props", loc)
+            list_failed = True
 
     setup = None
     if connected and selected:
@@ -71,6 +83,7 @@ def _page_from_request(request: Request, error: str | None = None) -> HTMLRespon
         demo=demo,
         email=email,
         properties=properties,
+        list_failed=list_failed,
         selected=selected if isinstance(selected, dict) else None,
         error=err,
         libs_ok=HAS_GOOGLE_AUTH and HAS_ADMIN and HAS_DATA,
@@ -198,7 +211,8 @@ def connect_callback(request: Request):
     try:
         flow.fetch_token(authorization_response=auth_response)
     except Exception as exc:  # noqa: BLE001
-        return _back_to_connect(request, t("connect.err.token", loc, exc=exc), "token")
+        log.warning("GA4 token exchange failed: %s", type(exc).__name__)
+        return _back_to_connect(request, t("connect.err.token", loc), "token")
 
     creds = flow.credentials
     request.session["ga4_credentials"] = json.loads(creds.to_json())
@@ -222,12 +236,12 @@ def select_property(request: Request, property_id: str = Form(...)):
             return RedirectResponse("/connect", status_code=302)
         try:
             props = list_properties(creds)
-        except Exception as exc:  # noqa: BLE001
-            return _page_from_request(request, error=str(exc))
+        except Exception:  # noqa: BLE001 — the page lists again and explains
+            return _page_from_request(request)
 
     chosen = next((p for p in props if p["id"] == property_id), None)
     if not chosen:
-        return _page_from_request(request, error="選択した Property が見つかりません。")
+        return _page_from_request(request, error=t("connect.err.not_listed", get_locale(session)))
     existing = session.get("ga4_property")
     already_connected = 1 if (isinstance(existing, dict) and existing.get("id") != chosen["id"]) else 0
     if already_connected:

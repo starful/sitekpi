@@ -1,6 +1,6 @@
 """Copy for the public landing page (/) — ja / en / ko.
 
-Numbers ({n_ind}, {n_metric}, {n_beh}) are filled in by views/landing.py so they follow the catalog.
+Numbers ({n_ind}, {n_cited}, {n_metric}, {n_beh}) are filled in by views/landing.py so they follow the catalog.
 Section order (docs/plan s01): hero · stats · problem · features · who · samples · how · story · faq · final.
 """
 
@@ -35,7 +35,7 @@ LANDING: dict[str, dict] = {
         "state_alt": "いまの状態: 一文の結論と 3 つの数字と判定",
         "stats_label": "数字で見る SiteKPI",
         "stats": [
-            ["{n_ind}", "業種の目安", "出典つきの公開データ"],
+            ["{n_cited}", "業種の目安", "出典つきの公開データ"],
             ["{n_metric}+", "指標（追加中）", "すべてに「説明」"],
             ["{n_beh}", "サイトの目的", "買う・問い合わせ・予約…"],
             ["0 分", "初期設定", "イベントから自動で推測"],
@@ -57,7 +57,7 @@ LANDING: dict[str, dict] = {
              "body": "「サイトに来た → しっかり見た → 商品を見た → カート → 購入」のように、サイトの目的に合わせた段に人数を並べます。いちばん離れている段はオレンジ。流入元ごとに切り替えると、どこから来た人が弱いのかも見えます。",
              "points": ["{n_beh} の目的から流れを自動で選択", "段のイベントはボードの上で直せる", "分かれ道（電話・LINE など）も追加できる"]},
             {"kicker": "業界目安で判定", "title": "「今見るべきこと」を 3 つだけ",
-             "body": "{n_ind} 業種の公開データ（出典つき）と比べ、目安から外れている指標を上から 3 つ出します。今の値・業界の範囲・あとどれだけ、を同じ行に並べるので、どれから手をつけるかで迷いません。",
+             "body": "{n_cited} 業種の公開データ（出典つき）と比べ、目安から外れている指標を上から 3 つ出します。今の値・業界の範囲・あとどれだけ、を同じ行に並べるので、どれから手をつけるかで迷いません。",
              "points": ["今・業界・あと（範囲）を同じ行に", "出典のない指標は正直に「基準なし」", "自社目安に置き換えることもできる"]},
             {"kicker": "設定なしで始まる", "title": "イベント名から、サイトの目的と業種を推測",
              "body": "GA4 に入っているイベントから「買う」「問い合わせる」「予約する」などの目的と、比べる業種を仮で決めて、すぐにボードを出します。違っていれば、出てきた案内からその場で直すだけ。",
@@ -100,7 +100,7 @@ LANDING: dict[str, dict] = {
         "how_lead": "必要なのは GA4 を見られる Google アカウントだけ。タグの追加も、ダッシュボードの設計もいりません。",
         "how": [
             {"k": "Google でログイン", "t": "約 30 秒",
-             "v": "「GA4 を接続」を押し、GA4 を見られる Google アカウントを選びます。求める許可は「アナリティクスのデータを見る」だけです。Google の審査中は「確認されていないアプリ」と出ることがあります。そのときは「続行」を押してください。",
+             "v": "「GA4 を接続」を押し、GA4 を見られる Google アカウントを選びます。求める許可は「アナリティクスのデータを見る」だけです。いまは途中で「Google で確認されていません」という画面が出ます。進み方は接続の画面で案内します。",
              "pts": ["パスワードは SiteKPI に入力しない", "GA4 の設定やタグは変更しない", "会員登録もメールアドレスの入力もなし"]},
             {"k": "サイトを 1 つ選ぶ", "t": "約 10 秒",
              "v": "見られる GA4 プロパティが一覧で出ます。見たいサイトを 1 つ選ぶと、イベント名からサイトの目的と比べる業種を推測して、ボードを開きます。",
@@ -135,10 +135,10 @@ LANDING: dict[str, dict] = {
         "faq": [
             ["無料ですか？", "はい、無料で使えます。"],
             ["GA4 のデータは保存されますか？", "レポートの結果は表示のためにサーバーのメモリに最大 5 分置くだけで、データベースには保存しません。保存するのは、ログインのセッションと、直した流れ・自社目安などのボード設定です。"],
-            ["業界目安はどこから来ていますか？", "First Page Sage・Baymard Institute などの公開データです。各指標の「説明」に出典を表示します。出典のない指標は判定しません。"],
-            ["何が必要ですか？", "GA4 を閲覧できる Google アカウントだけです。タグの追加や設定の変更は要りません。ログインのあと「Google で確認されていないアプリ」と出たら、審査中のためです。「続行」を押して進めます。"],
+            ["業界目安はどこから来ていますか？", "First Page Sage・Baymard Institute などの公開データです。各指標の「説明」に出典を表示します。出典のない指標は判定しません。出典つきの目安があるのは、いま {n_cited} 業種です。"],
+            ["何が必要ですか？", "GA4 を閲覧できる Google アカウントだけです。タグの追加や設定の変更は要りません。SiteKPI はまだ Google の確認（審査）を終えていないため、ログインのあと「Google で確認されていません」という画面が出ます。進み方は「使い方・ヘルプ」にあります。"],
             ["やめたいときは？", "メニューの「接続・切断」で切断すると、セッションを消し、Google 側の許可も取り消します。"],
-            ["どんな業種に対応していますか？", "EC・小売、B2B・リード、SaaS、医療・クリニック、美容・サロン、不動産、メディアなど {n_ind} 業種です。サイトの目的（買う・問い合わせる・予約する など {n_beh} 種類）と組み合わせて、流れと目安を選びます。"],
+            ["どんな業種に対応していますか？", "EC・小売、B2B・リード、SaaS、医療・クリニック、美容・サロン、不動産、メディアなど {n_ind} 業種から選べます（うち {n_cited} 業種に出典つきの目安があります）。サイトの目的（買う・問い合わせる・予約する など {n_beh} 種類）と組み合わせて、流れと目安を選びます。"],
             ["うちの業種がぴったり当てはまらないときは？", "いちばん近い業種を選んでください。目安が合わないと感じたら、指標ごとに「自社目安」を入れて、自分の基準で判定することもできます。"],
             ["GA4 の画面と数字が少し違うのはなぜ？", "GA4 のデータのしきい値・サンプリング・反映の遅れ、期間の区切り方の違いで、小さな差が出ることがあります。数字はすべて GA4 Data API の集計値です。"],
             ["複数のサイトを見られますか？", "はい。同じ Google アカウントで見られる GA4 プロパティなら、メニューからいつでも切り替えられます。プロパティごとに、直した流れや業種を覚えておきます。"],
@@ -170,7 +170,7 @@ LANDING: dict[str, dict] = {
         "state_alt": "Where you stand: one sentence, three numbers and a verdict",
         "stats_label": "SiteKPI in numbers",
         "stats": [
-            ["{n_ind}", "industry benchmarks", "Published data, with sources"],
+            ["{n_cited}", "industry benchmarks", "Published data, with sources"],
             ["{n_metric}+", "metrics (growing)", "Each with a “Help” card"],
             ["{n_beh}", "site goals", "Buy, inquire, book…"],
             ["0 min", "setup", "Guessed from your events"],
@@ -192,7 +192,7 @@ LANDING: dict[str, dict] = {
              "body": "Visitors are counted at each step that fits your site's goal — arrived → engaged → viewed item → cart → purchase. The step that loses the most people is orange. Switch by traffic source to see which visitors are weakest.",
              "points": ["The flow is picked from {n_beh} goals automatically", "Fix any step's event right on the board", "Add side paths such as phone or LINE"]},
             {"kicker": "Judged against your industry", "title": "Just three things to look at now",
-             "body": "Compared with published data for {n_ind} industries (with sources), the three metrics furthest outside the range come first. Now, the industry range and how far to go sit on one line, so you know where to start.",
+             "body": "Compared with published data for {n_cited} industries (with sources), the three metrics furthest outside the range come first. Now, the industry range and how far to go sit on one line, so you know where to start.",
              "points": ["Now · industry · to go (as a range) on one line", "No source → honestly marked “no benchmark”", "Swap in your own targets any time"]},
             {"kicker": "No setup to start", "title": "Your goal and industry, guessed from your event names",
              "body": "From the events already in GA4, SiteKPI guesses your site's goal (buy, inquire, book…) and the industry to compare with, and shows the board right away. If a guess is off, fix it from the note on the board.",
@@ -235,7 +235,7 @@ LANDING: dict[str, dict] = {
         "how_lead": "All you need is a Google account that can see GA4. No tags to add, no dashboard to design.",
         "how": [
             {"k": "Sign in with Google", "t": "~30 sec",
-             "v": "Press “Connect GA4” and pick a Google account that can see GA4. The only permission requested is “see your Analytics data”. While Google's review is under way it may say the app isn't verified — press “Continue”.",
+             "v": "Press “Connect GA4” and pick a Google account that can see GA4. The only permission requested is “see your Analytics data”. For now Google also shows a “hasn't verified this app” screen; the connect page explains how to go on.",
              "pts": ["You never type a password into SiteKPI", "Your GA4 settings and tags stay untouched", "No sign-up, no email to enter"]},
             {"k": "Pick one site", "t": "~10 sec",
              "v": "The GA4 properties you can see are listed. Pick one and SiteKPI guesses the site's goal and industry from its event names, then opens the board.",
@@ -270,10 +270,10 @@ LANDING: dict[str, dict] = {
         "faq": [
             ["Is it free?", "Yes, it's free to use."],
             ["Is my GA4 data stored?", "Report results are kept in server memory for up to 5 minutes to show the page, never in a database. What we store is your sign-in session and board settings such as fixed flows and your own targets."],
-            ["Where do the industry benchmarks come from?", "From published data such as First Page Sage and Baymard Institute. Each metric's “Help” shows the source. Metrics without a source are not judged."],
-            ["What do I need?", "Only a Google account that can view GA4. No tags or setting changes. If Google says the app isn't verified after you sign in, that's because the review is under way — press “Continue”."],
+            ["Where do the industry benchmarks come from?", "From published data such as First Page Sage and Baymard Institute. Each metric's “Help” shows the source. Metrics without a source are not judged. {n_cited} industries have sourced benchmarks today."],
+            ["What do I need?", "Only a Google account that can view GA4. No tags or setting changes. SiteKPI hasn't completed Google's verification yet, so Google shows a “hasn't verified this app” screen after you sign in. The Help page explains how to go on."],
             ["How do I stop using it?", "Disconnect from “Connect / disconnect” in the menu: your session is deleted and the permission is revoked at Google."],
-            ["Which industries are covered?", "{n_ind} industries including e-commerce, B2B leads, SaaS, clinics, beauty salons, real estate and media. Combined with the site's goal ({n_beh} kinds such as buy, inquire, book), they set the flow and the benchmarks."],
+            ["Which industries are covered?", "You can choose from {n_ind} industries including e-commerce, B2B leads, SaaS, clinics, beauty salons, real estate and media ({n_cited} of them have sourced benchmarks). Combined with the site's goal ({n_beh} kinds such as buy, inquire, book), they set the flow and the benchmarks."],
             ["What if my industry doesn't quite fit?", "Pick the closest one. If a benchmark feels off, set your own target per metric and judge by your own standard."],
             ["Why do the numbers differ slightly from GA4?", "GA4's data thresholds, sampling, processing delay and how periods are cut can cause small differences. All numbers come from the GA4 Data API."],
             ["Can I see several sites?", "Yes. Any GA4 property your Google account can see can be switched to from the menu. Fixed flows and industries are remembered per property."],
@@ -305,7 +305,7 @@ LANDING: dict[str, dict] = {
         "state_alt": "지금 상태: 한 문장 결론, 숫자 3개와 판정",
         "stats_label": "숫자로 보는 SiteKPI",
         "stats": [
-            ["{n_ind}", "업종 기준", "출처가 있는 공개 데이터"],
+            ["{n_cited}", "업종 기준", "출처가 있는 공개 데이터"],
             ["{n_metric}+", "지표 (추가 중)", "모든 지표에 「설명」"],
             ["{n_beh}", "사이트 목적", "구매·문의·예약…"],
             ["0분", "초기 설정", "이벤트로 자동 추정"],
@@ -327,7 +327,7 @@ LANDING: dict[str, dict] = {
              "body": "「사이트에 옴 → 제대로 봄 → 상품을 봄 → 장바구니 → 구매」처럼 사이트 목적에 맞춘 단계에 인원을 나란히 보여 줍니다. 가장 많이 빠지는 단계는 주황색. 유입 경로별로 바꾸면 어디서 온 사람이 약한지도 보입니다.",
              "points": ["{n_beh}개 목적 중에서 흐름을 자동 선택", "단계의 이벤트는 보드 위에서 수정", "갈림길(전화·LINE 등)도 추가 가능"]},
             {"kicker": "업계 기준으로 판정", "title": "「지금 봐야 할 것」을 딱 3개만",
-             "body": "{n_ind}개 업종의 공개 데이터(출처 포함)와 비교해 기준에서 벗어난 지표를 위에서부터 3개 보여 줍니다. 현재 값·업계 범위·남은 차이를 한 줄에 놓으니 무엇부터 손댈지 망설이지 않습니다.",
+             "body": "{n_cited}개 업종의 공개 데이터(출처 포함)와 비교해 기준에서 벗어난 지표를 위에서부터 3개 보여 줍니다. 현재 값·업계 범위·남은 차이를 한 줄에 놓으니 무엇부터 손댈지 망설이지 않습니다.",
              "points": ["현재·업계·남은 차이(범위)를 한 줄에", "출처 없는 지표는 솔직하게 「기준 없음」", "자사 기준으로 바꿀 수도 있음"]},
             {"kicker": "설정 없이 시작", "title": "이벤트 이름으로 사이트 목적과 업종을 추정",
              "body": "GA4에 들어 있는 이벤트로 「구매」「문의」「예약」 같은 목적과 비교할 업종을 임시로 정하고 바로 보드를 보여 줍니다. 틀렸다면 나타난 안내에서 그 자리에서 고치기만 하면 됩니다.",
@@ -370,7 +370,7 @@ LANDING: dict[str, dict] = {
         "how_lead": "필요한 것은 GA4를 볼 수 있는 Google 계정뿐. 태그 추가도 대시보드 설계도 필요 없습니다.",
         "how": [
             {"k": "Google로 로그인", "t": "약 30초",
-             "v": "「GA4 연결」을 누르고 GA4를 볼 수 있는 Google 계정을 고릅니다. 요청하는 권한은 「애널리틱스 데이터 보기」뿐입니다. Google 심사 중에는 「확인하지 않은 앱」이라고 나올 수 있어요. 그때는 「계속」을 눌러 주세요.",
+             "v": "「GA4 연결」을 누르고 GA4를 볼 수 있는 Google 계정을 고릅니다. 요청하는 권한은 「애널리틱스 데이터 보기」뿐입니다. 지금은 도중에 「Google에서 확인하지 않은 앱」 화면이 나옵니다. 넘어가는 방법은 연결 화면에서 안내합니다.",
              "pts": ["SiteKPI에 비밀번호를 입력하지 않음", "GA4 설정과 태그는 바꾸지 않음", "회원 가입·이메일 입력 없음"]},
             {"k": "사이트 하나 고르기", "t": "약 10초",
              "v": "볼 수 있는 GA4 속성이 목록으로 나옵니다. 보고 싶은 사이트를 고르면 이벤트 이름으로 사이트 목적과 비교 업종을 추정해 보드를 엽니다.",
@@ -405,10 +405,10 @@ LANDING: dict[str, dict] = {
         "faq": [
             ["무료인가요?", "네, 무료로 쓸 수 있습니다."],
             ["GA4 데이터가 저장되나요?", "보고서 결과는 화면 표시를 위해 서버 메모리에 최대 5분 둘 뿐, 데이터베이스에는 저장하지 않습니다. 저장하는 것은 로그인 세션과, 고친 흐름·자사 기준 같은 보드 설정입니다."],
-            ["업계 기준은 어디서 오나요?", "First Page Sage·Baymard Institute 등의 공개 데이터입니다. 각 지표의 「설명」에 출처를 표시합니다. 출처가 없는 지표는 판정하지 않습니다."],
-            ["무엇이 필요한가요?", "GA4를 볼 수 있는 Google 계정만 있으면 됩니다. 태그 추가나 설정 변경은 필요 없습니다. 로그인한 뒤 「Google에서 확인하지 않은 앱」이라고 나오면 심사 중이라서예요. 「계속」을 눌러 진행하세요."],
+            ["업계 기준은 어디서 오나요?", "First Page Sage·Baymard Institute 등의 공개 데이터입니다. 각 지표의 「설명」에 출처를 표시합니다. 출처가 없는 지표는 판정하지 않습니다. 출처 있는 기준이 있는 업종은 지금 {n_cited}개입니다."],
+            ["무엇이 필요한가요?", "GA4를 볼 수 있는 Google 계정만 있으면 됩니다. 태그 추가나 설정 변경은 필요 없습니다. SiteKPI는 아직 Google 확인(심사)을 마치지 않아서, 로그인한 뒤 「Google에서 확인하지 않은 앱」 화면이 나옵니다. 넘어가는 방법은 「사용법·도움말」에 있습니다."],
             ["그만 쓰고 싶을 때는?", "메뉴의 「연결·해제」에서 해제하면 세션을 지우고 Google 쪽 권한도 취소합니다."],
-            ["어떤 업종을 지원하나요?", "EC·소매, B2B 리드, SaaS, 의료·클리닉, 미용·살롱, 부동산, 미디어 등 {n_ind}개 업종입니다. 사이트 목적(구매·문의·예약 등 {n_beh}종류)과 조합해 흐름과 기준을 고릅니다."],
+            ["어떤 업종을 지원하나요?", "EC·소매, B2B 리드, SaaS, 의료·클리닉, 미용·살롱, 부동산, 미디어 등 {n_ind}개 업종에서 고를 수 있습니다(그중 {n_cited}개 업종에 출처 있는 기준이 있습니다). 사이트 목적(구매·문의·예약 등 {n_beh}종류)과 조합해 흐름과 기준을 고릅니다."],
             ["우리 업종이 딱 맞지 않을 때는?", "가장 가까운 업종을 고르세요. 기준이 맞지 않는다고 느끼면 지표마다 「자사 기준」을 넣어 직접 정한 기준으로 판정할 수도 있습니다."],
             ["GA4 화면과 숫자가 조금 다른 이유는?", "GA4 데이터의 임곗값·샘플링·반영 지연, 기간을 나누는 방식의 차이로 작은 차이가 날 수 있습니다. 숫자는 모두 GA4 Data API의 집계값입니다."],
             ["여러 사이트를 볼 수 있나요?", "네. 같은 Google 계정으로 볼 수 있는 GA4 속성이면 메뉴에서 언제든 바꿀 수 있습니다. 속성마다 고친 흐름과 업종을 기억합니다."],

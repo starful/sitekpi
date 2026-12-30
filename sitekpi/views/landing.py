@@ -31,10 +31,12 @@ SAMPLE_WORST = [2, 3, 1, 2, 3, 2]  # which bar is the biggest drop (orange) on e
 def _counts() -> dict[str, int]:
     from sitekpi.metrics.help import HELP
     from sitekpi.packs import INDUSTRIES
+    from sitekpi.packs.sources import CITED
     from sitekpi.selection import BEHAVIORS
 
-    n_ind = sum(1 for s, m in INDUSTRIES.items() if not m.get("virtual") and not s.startswith("type-"))
-    return {"n_ind": n_ind, "n_beh": len(BEHAVIORS), "n_metric": len(HELP)}
+    industries = [s for s, m in INDUSTRIES.items() if not m.get("virtual") and not s.startswith("type-")]
+    # n_ind: industries you can pick · n_cited: those with at least one published (sourced) benchmark
+    return {"n_ind": len(industries), "n_cited": sum(1 for s in industries if CITED.get(s)), "n_beh": len(BEHAVIORS), "n_metric": len(HELP)}
 
 
 def _fill(value: Any, n: dict[str, int]) -> Any:

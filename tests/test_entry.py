@@ -133,7 +133,71 @@ def test_help_page_and_connect_explain_the_unverified_app_screen(client, monkeyp
     monkeypatch.setattr(connect, "oauth_configured", lambda: True)
     s = BeautifulSoup(client.get("/connect").text, "html.parser")
     note = s.select_one(".cx-unverified")
-    assert note and "続行" in note.get_text() and note.select_one('a[href="/help#connect"]')
+    assert note and "詳細" in note.get_text() and note.select_one('a[href="/help#connect"]')
+    # one connect button, and Google's warning screen is explained before it
+    html = str(s)
+    assert html.count('href="/connect/google"') == 1
+    assert html.index("cx-unverified") < html.index('href="/connect/google"') < html.index("cx-sample")
+
+
+def test_copy_does_not_claim_a_review_that_has_not_been_filed(client):
+    for lang, word in (("ja", "審査中"), ("en", "review is under way"), ("ko", "심사 중")):
+        for path in ("/", "/help"):
+            assert word not in client.get(f"{path}?lang={lang}").text, (path, lang)
+
+
+def test_landing_counts_only_sourced_industries_as_sourced(client):
+    from sitekpi.packs.sources import CITED
+    from sitekpi.views.landing import _counts
+
+    n = _counts()
+    assert n["n_cited"] == len(CITED) < n["n_ind"]
+    assert f'{n["n_cited"]} 業種の公開データ（出典つき）' in client.get("/?lang=ja").text
+
+
+def _live_session(client, monkeypatch, creds, props=None):
+    """Sign in through the real routes with Google faked, then open /connect."""
+    from urllib.parse import parse_qs, urlsplit
+
+    import sitekpi.routes.connect as connect
+    from google_auth_oauthlib.flow import Flow
+
+    class Creds:
+        def to_json(self):
+            return '{"token": "t", "refresh_token": "r", "client_id": "c", "client_secret": "s"}'
+
+    monkeypatch.setattr(connect, "oauth_configured", lambda: True)
+    monkeypatch.setattr(Flow, "fetch_token", lambda self, **kw: {"access_token": "t"})
+    monkeypatch.setattr(Flow, "credentials", property(lambda self: Creds()))
+    monkeypatch.setattr(connect, "creds_from_session", creds)
+    if props:
+        monkeypatch.setattr(connect, "list_properties", props)
+    r = client.get("/connect/google", follow_redirects=False)
+    state = parse_qs(urlsplit(r.headers["location"]).query)["state"][0]
+    client.get(f"/connect/callback?state={state}&code=x", follow_redirects=False)
+    return BeautifulSoup(client.get("/connect").text, "html.parser")
+
+
+def test_connect_expired_grant_goes_back_to_sign_in(client, monkeypatch):
+    def gone(session):
+        session.pop("ga4_credentials", None)
+
+    s = _live_session(client, monkeypatch, gone)
+    assert "接続が切れました" in s.select_one(".banner.err").get_text() and s.select_one('a[href="/connect/google"]')
+
+
+def test_connect_list_failure_is_explained_without_raw_errors(client, monkeypatch):
+    def boom(creds):
+        raise RuntimeError("503 raw google error")
+
+    s = _live_session(client, monkeypatch, lambda session: object(), boom)
+    assert "読み込めませんでした" in s.select_one(".banner.err").get_text()
+    assert "raw google error" not in str(s) and "見られる GA4 プロパティがありません" not in str(s)
+
+
+def test_connect_account_without_properties_says_what_to_do(client, monkeypatch):
+    s = _live_session(client, monkeypatch, lambda session: object(), lambda creds: [])
+    assert "閲覧者" in s.get_text() and not s.select_one(".banner.err")
 
 
 def test_v5_samples_only_no_public_demo(client, monkeypatch):

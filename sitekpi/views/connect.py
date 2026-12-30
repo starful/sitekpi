@@ -20,6 +20,7 @@ def render_connect_page(
     error: str | None,
     libs_ok: bool,
     setup: dict[str, Any] | None = None,
+    list_failed: bool = False,
     locale: str = "ja",
     rail: dict[str, Any] | None = None,
 ) -> str:
@@ -34,6 +35,7 @@ def render_connect_page(
         demo=demo,
         email=email,
         properties=properties,
+        list_failed=list_failed,
         selected=selected,
         error=error,
         setup=setup,
