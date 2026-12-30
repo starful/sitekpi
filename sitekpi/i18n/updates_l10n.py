@@ -12,6 +12,7 @@ RELEASES_URL = "https://github.com/starful/sitekpi/releases"
 
 # (anchor, date, version, link to try it or "")
 _ENTRIES = [
+    ("v0-8-4", "2026-12-30", "v0.8.4", "/connect"),
     ("v0-8-3", "2026-12-05", "v0.8.3", "/glossary"),
     ("v0-8-2", "2026-11-27", "v0.8.2", "/glossary"),
     ("v0-8-1", "2026-11-22", "v0.8.1", "/ec"),
@@ -29,11 +30,15 @@ _TEXT: dict[str, dict[str, Any]] = {
     "ja": {
         "title": "更新情報", "lead": "SiteKPI に加わった機能と、直したところ。新しい順です。",
         "meta_desc": "SiteKPI の更新情報。新しくできること・使いやすくなったこと・直した不具合を、新しい順にまとめています。",
-        "toc_k": "このページの中", "new": "NEW", "try": "見本ボードで見る →", "try_glossary": "指標辞典を開く →",
+        "toc_k": "このページの中", "new": "NEW", "try": "見本ボードで見る →", "try_glossary": "指標辞典を開く →", "try_connect": "GA4 をつなぐ →",
         "kinds": {"new": "新機能", "better": "改善", "fix": "修正"},
         "legend": "新しくできること · 使いやすくなったこと · 直した不具合",
         "dev": "開発者向けのくわしい記録（変更したコードの一覧）は {link} にあります。",
         "entries": [
+            ("GA4 をつなげるようになりました", [
+                ("new", "これまで一部のアカウントしかつなげませんでしたが、だれでも自分の GA4 をつなげるようになりました。SiteKPI は数字を読むだけで、GA4 の設定やデータは変えません。Google の確認（審査）を受けているところです。終わるまでは、つなぐ途中で警告の画面が出ることがあり、つなげる人数にも上限があります。"),
+                ("better", "つなぐ画面に、警告が出たときの進み方と、「Google でログイン」ボタンを用意しました。うまくつながらないときは、理由と次にすることを表示します。"),
+            ]),
             ("指標辞典に 20 語を追加", [
                 ("new", "表示の速さとサイトの健康: FCP · Core Web Vitals 合格率 · 404 エラー率 · 外部リンククリック率 · 動画完了率。"),
                 ("new", "広告と SNS · LINE: 品質スコア · SNS エンゲージメント率 · LINE 友だち数 · LINE ブロック率 · CPO · ROI。"),
@@ -95,11 +100,15 @@ _TEXT: dict[str, dict[str, Any]] = {
     "en": {
         "title": "What's new", "lead": "New features and fixes in SiteKPI, newest first.",
         "meta_desc": "What's new in SiteKPI: new features, improvements and fixes, newest first.",
-        "toc_k": "On this page", "new": "NEW", "try": "See it on a sample board →", "try_glossary": "Open the metric glossary →",
+        "toc_k": "On this page", "new": "NEW", "try": "See it on a sample board →", "try_glossary": "Open the metric glossary →", "try_connect": "Connect GA4 →",
         "kinds": {"new": "New", "better": "Better", "fix": "Fixed"},
         "legend": "Something new you can do · easier to use · a bug fixed",
         "dev": "The detailed record for developers (every code change) is on {link}.",
         "entries": [
+            ("You can now connect your GA4", [
+                ("new", "Until now only some accounts could connect. Now anyone can connect their own GA4. SiteKPI only reads the numbers and never changes your GA4 settings or data. Google is reviewing SiteKPI. Until that's done, you may see a warning screen while connecting, and the number of people who can connect is limited."),
+                ("better", "The connect page now explains how to get past the warning and has a “Sign in with Google” button. If connecting fails, it tells you why and what to do next."),
+            ]),
             ("20 more words in the glossary", [
                 ("new", "Speed and site health: FCP · Core Web Vitals pass rate · 404 error rate · outbound click rate · video completion rate."),
                 ("new", "Ads, social and LINE: Quality Score · social engagement rate · LINE friends · LINE block rate · CPO · ROI."),
@@ -161,11 +170,15 @@ _TEXT: dict[str, dict[str, Any]] = {
     "ko": {
         "title": "업데이트 소식", "lead": "SiteKPI에 새로 생긴 기능과 고친 점. 최신순이에요.",
         "meta_desc": "SiteKPI 업데이트 소식: 새 기능, 개선, 고친 문제를 최신순으로 정리했어요.",
-        "toc_k": "이 페이지 안", "new": "NEW", "try": "견본 보드에서 보기 →", "try_glossary": "지표 사전 열기 →",
+        "toc_k": "이 페이지 안", "new": "NEW", "try": "견본 보드에서 보기 →", "try_glossary": "지표 사전 열기 →", "try_connect": "GA4 연결하기 →",
         "kinds": {"new": "새 기능", "better": "개선", "fix": "수정"},
         "legend": "새로 할 수 있는 것 · 쓰기 편해진 것 · 고친 문제",
         "dev": "개발자용 자세한 기록(바뀐 코드 목록)은 {link}에 있어요.",
         "entries": [
+            ("이제 GA4를 연결할 수 있어요", [
+                ("new", "그동안 일부 계정만 연결할 수 있었는데, 이제 누구나 자기 GA4를 연결할 수 있어요. SiteKPI는 숫자를 읽기만 하고, GA4 설정이나 데이터는 바꾸지 않아요. 지금 Google의 확인(심사)을 받는 중이에요. 끝날 때까지는 연결하는 도중에 경고 화면이 나올 수 있고, 연결할 수 있는 인원에 제한이 있어요."),
+                ("better", "연결 화면에 경고가 나왔을 때 진행하는 방법과 「Google 계정으로 로그인」 버튼을 넣었어요. 연결이 안 되면 이유와 다음에 할 일을 알려 줘요."),
+            ]),
             ("지표 사전에 20개 추가", [
                 ("new", "속도와 사이트 상태: FCP · Core Web Vitals 통과율 · 404 오류율 · 외부 링크 클릭률 · 동영상 완료율."),
                 ("new", "광고·SNS·LINE: 품질평가점수 · SNS 참여율 · LINE 친구 수 · LINE 차단율 · CPO · ROI."),
