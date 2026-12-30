@@ -23,7 +23,7 @@
           <a href="/help#connect">{{ t("connect.unverified_link", loc) }} →</a>
         </div>
         {% endif %}
-        <a class="btn primary cx-big" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}" data-funnel-step="connect_start">{{ t("connect.btn.google", loc) }}</a>
+        <a class="cx-google" href="{{ '/connect/google' if oauth_ready else '/connect/demo' }}" data-funnel-step="connect_start"><img src="{{ static_url('img/google-g.png') }}" alt="" width="20" height="20" /><span>{{ t("connect.btn.google", loc) }}</span></a>
         {% if not oauth_ready %}<p class="hint">{{ t("connect.hint.demo_oauth", loc) }}</p>{% endif %}
       </div>
       <ul class="cx-safe">

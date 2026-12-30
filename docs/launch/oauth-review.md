@@ -15,7 +15,7 @@ Google 공식 안내: sensitive scope 심사는 **최대 10일 정도** 걸린�
 - 남은 순서: ① 안내 문구 배포 → ② 콘솔 「브랜딩」에서 브랜딩 인증 → ③ 통과하면 7일 안에 브랜딩 게시 → ④ 데모 영상 녹화 → ⑤ 「인증 센터」에서 데이터 액세스 심사 신청. ②와 ③이 끝나야 ⑤를 시작할 수 있다. ([Brand verification](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification))
 - 심사 중에는 브랜딩을 고칠 수 없다. 앱 이름·로고·홈페이지·처리방침 주소·승인된 도메인을 바꾸면 다시 인증받아야 한다.
 - 경고 화면의 한국어 버튼 이름은 실제 화면에서 확인했다. 일본어·영어 이름은 확인하지 못해서, 안내에는 이름 대신 설명으로 적었다.
-- Google 로그인 버튼은 Google 로고가 든 공식 모양을 써야 한다. 지금 버튼에는 로고가 없다. ([Branding guidelines](https://developers.google.com/identity/branding-guidelines))
+- Google 로그인 버튼은 Google 로고가 든 공식 모양을 써야 한다. 연결 화면 버튼은 공식 로고(`static/img/google-g.png`)와 정해진 색을 쓴다. ([Branding guidelines](https://developers.google.com/identity/branding-guidelines))
 - 「앱 게시」만 해도 누구나 연결할 수 있다. 심사가 끝날 때까지는 경고 화면이 나오고, 프로젝트 전체 기간에 100명까지다. 이 수는 되돌릴 수 없다. ([Audience](https://support.google.com/cloud/answer/15549945))
 - 지원 이메일은 동의 화면에 보인다. 로그인한 Google 계정 주소이거나, 그 계정이 관리하는 Google 그룹이어야 한다. ([Branding](https://support.google.com/cloud/answer/15549049))
 - 콘솔은 이 앱이 「민감하거나 제한된 범위」를 요청한다고 표시한다. 둘 중 어느 쪽인지는 「데이터 액세스」에서 확인한다. 공식 문서의 민감한 범위 심사는 영업일 10일 정도, 보장은 없다.

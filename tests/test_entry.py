@@ -137,6 +137,7 @@ def test_help_page_and_connect_explain_the_unverified_app_screen(client, monkeyp
     # one connect button, and Google's warning screen is explained before it
     html = str(s)
     assert html.count('href="/connect/google"') == 1
+    assert s.select_one('a[href="/connect/google"] img[src*="google-g.png"]')  # Google's branding rules
     assert html.index("cx-unverified") < html.index('href="/connect/google"') < html.index("cx-sample")
 
 

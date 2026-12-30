@@ -766,9 +766,9 @@ UI: dict[str, dict[str, str]] = {
     # Connect page chrome
     "connect.title": {"ja": "GA4 接続", "en": "Connect GA4", "ko": "GA4 연결"},
     "connect.btn.google": {
-        "ja": "Google で接続",
-        "en": "Connect with Google",
-        "ko": "Google로 연결",
+        "ja": "Google でログイン",
+        "en": "Sign in with Google",
+        "ko": "Google 계정으로 로그인",
     },
     "connect.btn.demo": {
         "ja": "デモデータで試す",
@@ -869,19 +869,19 @@ UI: dict[str, dict[str, str]] = {
         "ko": "패키지 부족: pip install -r requirements.txt",
     },
     "connect.err.oauth_state": {
-        "ja": "Google 接続を確認できませんでした（期限切れ、または別のブラウザ・別のアドレスから開始された可能性があります）。もう一度「Google で接続」からやり直してください。",
-        "en": "Couldn't verify the Google sign-in (it expired, or was started from a different browser or address). Please start again from “Connect with Google”.",
-        "ko": "Google 연결을 확인하지 못했습니다(만료되었거나 다른 브라우저·주소에서 시작되었을 수 있습니다). 「Google로 연결」부터 다시 시도해 주세요.",
+        "ja": "Google 接続を確認できませんでした（期限切れ、または別のブラウザ・別のアドレスから開始された可能性があります）。もう一度「Google でログイン」からやり直してください。",
+        "en": "Couldn't verify the Google sign-in (it expired, or was started from a different browser or address). Please start again from “Sign in with Google”.",
+        "ko": "Google 연결을 확인하지 못했습니다(만료되었거나 다른 브라우저·주소에서 시작되었을 수 있습니다). 「Google 계정으로 로그인」부터 다시 시도해 주세요.",
     },
     "connect.err.oauth_denied": {
-        "ja": "Google 側で接続がキャンセルされました。必要なら、もう一度「Google で接続」から許可してください。",
-        "en": "The Google connection was cancelled. Start again from “Connect with Google” if you want to allow access.",
-        "ko": "Google에서 연결이 취소되었습니다. 필요하면 「Google로 연결」에서 다시 허용해 주세요.",
+        "ja": "Google 側で接続がキャンセルされました。必要なら、もう一度「Google でログイン」から許可してください。",
+        "en": "The Google connection was cancelled. Start again from “Sign in with Google” if you want to allow access.",
+        "ko": "Google에서 연결이 취소되었습니다. 필요하면 「Google 계정으로 로그인」에서 다시 허용해 주세요.",
     },
     "connect.err.token": {
-        "ja": "Google との接続を完了できませんでした。もう一度「Google で接続」を押してください。",
-        "en": "Couldn't finish connecting to Google. Please press “Connect with Google” again.",
-        "ko": "Google 연결을 마치지 못했어요. 「Google로 연결」을 다시 눌러 주세요.",
+        "ja": "Google との接続を完了できませんでした。もう一度「Google でログイン」を押してください。",
+        "en": "Couldn't finish connecting to Google. Please press “Sign in with Google” again.",
+        "ko": "Google 연결을 마치지 못했어요. 「Google 계정으로 로그인」을 다시 눌러 주세요.",
     },
     "connect.err.list_props": {
         "ja": "GA4 のサイト一覧を読み込めませんでした。少し待って、このページを開き直してください。続くときは「別のアカウントにする」からやり直してください。",
@@ -889,9 +889,9 @@ UI: dict[str, dict[str, str]] = {
         "ko": "GA4 사이트 목록을 불러오지 못했어요. 잠시 뒤 이 페이지를 다시 열어 주세요. 계속되면 「다른 계정으로」에서 다시 시작해 주세요.",
     },
     "connect.err.expired": {
-        "ja": "Google との接続が切れました。もう一度「Google で接続」を押してください。",
-        "en": "The Google connection has expired. Please press “Connect with Google” again.",
-        "ko": "Google 연결이 끊어졌어요. 「Google로 연결」을 다시 눌러 주세요.",
+        "ja": "Google との接続が切れました。もう一度「Google でログイン」を押してください。",
+        "en": "The Google connection has expired. Please press “Sign in with Google” again.",
+        "ko": "Google 연결이 끊어졌어요. 「Google 계정으로 로그인」을 다시 눌러 주세요.",
     },
     "connect.err.not_listed": {
         "ja": "選んだサイトが見つかりませんでした。一覧からもう一度選んでください。",
@@ -1294,9 +1294,9 @@ UI.update({
         "ko": "도중에 「Google에서 인증하지 않은 앱」이라고 나와요",
     },
     "connect.unverified_p": {
-        "ja": "SiteKPI がまだ Google の確認（審査）を終えていないためです。続けるときは、警告の画面で <b>sitekpi.net に進むリンク</b>を押し、次の画面で許可します。求める許可は、アナリティクスのデータを見ることとダウンロードすることだけです。",
-        "en": "SiteKPI hasn't completed Google's verification yet. To go on, press the <b>link that continues to sitekpi.net</b> on the warning screen, then allow access on the next one. The only permission is to view and download your Analytics data.",
-        "ko": "SiteKPI가 아직 Google 인증(심사)을 마치지 않아서예요. 계속하려면 빨간 상자 안의 「<b>sitekpi.net(안전하지 않음) 앱으로 이동</b>」을 누르고, 다음 화면에서 「<b>계속</b>」을 누르세요. 요청하는 권한은 「Google 애널리틱스 데이터 확인 및 다운로드」 하나예요.",
+        "ja": "SiteKPI がまだ Google の確認（審査）を終えていないためです。続けるときは、警告の画面で <b>sitekpi.net に進むリンク</b>（名前は「SiteKPI」と出ることもあります）を押し、次の画面で許可します。求める許可は、アナリティクスのデータを見ることとダウンロードすることだけです。",
+        "en": "SiteKPI hasn't completed Google's verification yet. To go on, press the <b>link that continues to sitekpi.net</b> (it may say “SiteKPI”) on the warning screen, then allow access on the next one. The only permission is to view and download your Analytics data.",
+        "ko": "SiteKPI가 아직 Google 인증(심사)을 마치지 않아서예요. 계속하려면 빨간 상자 안의 「<b>sitekpi.net(안전하지 않음) 앱으로 이동</b>」(이름은 「SiteKPI」로 나올 수도 있어요)을 누르고, 다음 화면에서 「<b>계속</b>」을 누르세요. 요청하는 권한은 「Google 애널리틱스 데이터 확인 및 다운로드」 하나예요.",
     },
     "connect.unverified_link": {"ja": "画面の例を見る", "en": "See the screen", "ko": "화면 예시 보기"},
     "bx.how_to_read": {"ja": "この画面の見方", "en": "How to read this", "ko": "이 화면 보는 법"},
