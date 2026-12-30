@@ -133,7 +133,7 @@ def test_help_page_and_connect_explain_the_unverified_app_screen(client, monkeyp
     monkeypatch.setattr(connect, "oauth_configured", lambda: True)
     s = BeautifulSoup(client.get("/connect").text, "html.parser")
     note = s.select_one(".cx-unverified")
-    assert note and "詳細" in note.get_text() and note.select_one('a[href="/help#connect"]')
+    assert note and "sitekpi.net に進むリンク" in note.get_text() and note.select_one('a[href="/help#connect"]')
     # one connect button, and Google's warning screen is explained before it
     html = str(s)
     assert html.count('href="/connect/google"') == 1
